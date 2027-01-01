@@ -37,9 +37,13 @@ A comprehensive React library for building custom Solana wallet interfaces. Buil
 
 ## Installation
 
+The package is not on npm - install it from GitHub:
+
 ```bash
-npm install custom-solana-wallet-react
+npm install github:anatolii-semochko/custom-solana-wallet-react
 ```
+
+It ships its sources (ES modules with JSX), so your bundler has to compile them.
 
 ## Quick Start
 
@@ -51,7 +55,7 @@ import {
   SevensWalletProvider,
   SevensWalletInitializer,
   WalletContent
-} from 'sevens-wallet-react'
+} from 'custom-solana-wallet-react'
 
 function App() {
   return (
@@ -73,7 +77,7 @@ import {
   SevensWalletConfigurableProvider,
   SevensWalletInitializer,
   WalletContent
-} from 'sevens-wallet-react'
+} from 'custom-solana-wallet-react'
 
 // Custom configuration
 const customConfig = {
@@ -106,7 +110,7 @@ function App() {
 ```jsx
 import { useMemo } from 'react'
 import { ConnectionProvider, WalletProvider } from '@solana/wallet-adapter-react'
-import { SevensWalletAdapter } from 'sevens-wallet-react'
+import { SevensWalletAdapter } from 'custom-solana-wallet-react'
 
 function App() {
   const wallets = useMemo(() => [
@@ -131,7 +135,7 @@ function App() {
 Main provider component that manages wallet state and context.
 
 ```jsx
-import { SevensWalletProvider } from 'sevens-wallet-react'
+import { SevensWalletProvider } from 'custom-solana-wallet-react'
 
 <SevensWalletProvider>
   {/* Your wallet components */}
@@ -142,7 +146,7 @@ import { SevensWalletProvider } from 'sevens-wallet-react'
 Advanced provider with external configuration support.
 
 ```jsx
-import { SevensWalletConfigurableProvider } from 'sevens-wallet-react'
+import { SevensWalletConfigurableProvider } from 'custom-solana-wallet-react'
 
 const config = {
   CONNECTION_ENDPOINTS: {
@@ -159,7 +163,7 @@ const config = {
 Handles wallet initialization and authentication flow.
 
 ```jsx
-import { SevensWalletInitializer } from 'sevens-wallet-react'
+import { SevensWalletInitializer } from 'custom-solana-wallet-react'
 
 <SevensWalletInitializer>
   {/* Components that need wallet access */}
@@ -170,7 +174,7 @@ import { SevensWalletInitializer } from 'sevens-wallet-react'
 Complete wallet interface with all functionality.
 
 ```jsx
-import { WalletContent } from 'sevens-wallet-react'
+import { WalletContent } from 'custom-solana-wallet-react'
 
 <WalletContent />
 ```
@@ -181,7 +185,7 @@ import { WalletContent } from 'sevens-wallet-react'
 Main wallet display with balance and quick actions.
 
 ```jsx
-import { WalletBlock } from 'sevens-wallet-react'
+import { WalletBlock } from 'custom-solana-wallet-react'
 
 <WalletBlock />
 ```
@@ -190,7 +194,7 @@ import { WalletBlock } from 'sevens-wallet-react'
 Component for sending SOL to other addresses.
 
 ```jsx
-import { SendCoins } from 'sevens-wallet-react'
+import { SendCoins } from 'custom-solana-wallet-react'
 
 <SendCoins />
 ```
@@ -199,7 +203,7 @@ import { SendCoins } from 'sevens-wallet-react'
 Comprehensive settings panel for wallet configuration.
 
 ```jsx
-import { Settings } from 'sevens-wallet-react'
+import { Settings } from 'custom-solana-wallet-react'
 
 <Settings />
 ```
@@ -208,7 +212,7 @@ import { Settings } from 'sevens-wallet-react'
 Components for transaction and message signing.
 
 ```jsx
-import { SignTransaction, SignMessage } from 'sevens-wallet-react'
+import { SignTransaction, SignMessage } from 'custom-solana-wallet-react'
 
 <SignTransaction transaction={transaction} />
 <SignMessage message={message} />
@@ -222,7 +226,7 @@ import {
   Inputs,
   Buttons,
   Messages
-} from 'sevens-wallet-react'
+} from 'custom-solana-wallet-react'
 
 // Styled form components matching wallet design
 <Inputs.Password placeholder="Enter password" />
@@ -238,7 +242,7 @@ import {
 Access wallet state and operations.
 
 ```jsx
-import { useWalletContext } from 'sevens-wallet-react'
+import { useWalletContext } from 'custom-solana-wallet-react'
 
 function MyComponent() {
   const {
@@ -268,7 +272,7 @@ function MyComponent() {
 Solana wallet adapter implementation.
 
 ```jsx
-import { SevensWalletAdapter } from 'sevens-wallet-react'
+import { SevensWalletAdapter } from 'custom-solana-wallet-react'
 
 const adapter = new SevensWalletAdapter()
 
@@ -285,7 +289,7 @@ const signature = await adapter.signMessage(message)
 Access current wallet configuration in React components.
 
 ```jsx
-import { useWalletConfig } from 'sevens-wallet-react'
+import { useWalletConfig } from 'custom-solana-wallet-react'
 
 function MyComponent() {
   const config = useWalletConfig()
@@ -306,7 +310,7 @@ import {
   getConfig,
   getConfigValue,
   safeGetConfig
-} from 'sevens-wallet-react'
+} from 'custom-solana-wallet-react'
 
 // Get full config (React context required)
 const config = getConfig()
@@ -327,7 +331,7 @@ The library supports external configuration to override default settings without
 #### Method 1: Using SevensWalletConfigurableProvider
 
 ```jsx
-import { SevensWalletConfigurableProvider } from 'sevens-wallet-react'
+import { SevensWalletConfigurableProvider } from 'custom-solana-wallet-react'
 
 const customConfig = {
   CONNECTION_ENDPOINTS: {
@@ -363,7 +367,7 @@ import {
   SevensWalletConfigProvider,
   SevensWalletProvider,
   useWalletConfig
-} from 'sevens-wallet-react'
+} from 'custom-solana-wallet-react'
 
 function App() {
   return (
@@ -898,7 +902,7 @@ import type {
   WalletContextType,
   WalletData,
   TransactionResult
-} from 'sevens-wallet-react'
+} from 'custom-solana-wallet-react'
 ```
 
 ---
